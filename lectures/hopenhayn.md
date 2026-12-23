@@ -321,8 +321,8 @@ def create_model(β=0.95,             # discount factor
                  σ_e=0.2,            # new entrant scale parameter
                  φ_grid_max=5,       # productivity grid max
                  φ_grid_size=100,    # productivity grid size
-                 E_draw_size=200,    # entry MC integration size
-                 A_draw_size=200,    # prod shock MC integration size
+                 E_draw_size=2_000,  # entry MC integration size
+                 A_draw_size=2_000,  # prod shock MC integration size
                  seed=1234):         # Seed for MC draws
     """
     Create an instance of the `namedtuple` Model using default parameter values.
