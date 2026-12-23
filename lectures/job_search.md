@@ -43,8 +43,6 @@ import quantecon as qe
 import jax
 import jax.numpy as jnp
 from collections import namedtuple
-
-jax.config.update("jax_enable_x64", True)
 ```
 
 ## Model
