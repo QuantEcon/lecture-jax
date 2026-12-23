@@ -161,7 +161,7 @@ def generate_discrete_var(A=A, C=C, n=4, seed=1234,
                                 random_state=rng)
     if indices:
         y_series = mc.simulate_indices(ts_length=ts_length)
-        y_t_series, y_n_series = y_series % n, y_series // n
+        y_t_series, y_n_series = y_series // n, y_series % n
     else:
         y_series = np.exp(mc.simulate(ts_length=ts_length))
         y_t_series, y_n_series = y_series[:, 0], y_series[:, 1]
