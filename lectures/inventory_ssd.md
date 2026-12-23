@@ -184,12 +184,6 @@ Let's check the GPU we are running
 !nvidia-smi
 ```
 
-We will use 64 bit floats with JAX in order to increase the precision.
-
-```{code-cell} ipython3
-jax.config.update("jax_enable_x64", True)
-```
-
 Let's define a model to represent the inventory management.
 
 ```{code-cell} ipython3
@@ -308,7 +302,7 @@ Here's code to solve the model using value function iteration.
 
 ```{code-cell} ipython3
 @jax.jit
-def solve_inventory_model(v_init, model, max_iter=10_000, tol=1e-6):
+def solve_inventory_model(v_init, model, max_iter=10_000, tol=1e-5):
     """Use successive_approx to get v_star and then compute greedy."""
 
     def update(state):
