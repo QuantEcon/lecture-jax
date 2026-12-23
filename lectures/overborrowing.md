@@ -41,6 +41,13 @@ import matplotlib.pyplot as plt
 from collections import namedtuple
 ```
 
+We will use 64 bit floats with JAX, since the policy functions we compute below
+are visibly less smooth in 32 bit floats.
+
+```{code-cell} ipython3
+jax.config.update("jax_enable_x64", True)
+```
+
 ## Markov dynamics
 
 Before studying Bianchi (2011), we develop some functions for working with the bivariate VAR process
