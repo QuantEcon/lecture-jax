@@ -42,12 +42,6 @@ Let's check the GPU we are running
 !nvidia-smi
 ```
 
-We'll use 64 bit floats to gain extra precision.
-
-```{code-cell} ipython3
-jax.config.update("jax_enable_x64", True)
-```
-
 ## Overview
 
 We consider an optimal savings problem with CRRA utility and budget constraint
@@ -99,6 +93,9 @@ associated with switching to JAX.
 
 (NumPy operations are similar to MATLAB operations, so this also serves as a
 rough comparison with MATLAB.)
+
+Note that NumPy uses 64 bit floats by default, while JAX uses 32 bit floats, so
+the two versions also differ in precision.
 
 
 
