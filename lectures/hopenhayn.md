@@ -281,14 +281,6 @@ New entrants are drawn from a lognormal distribution $LN(m_e, \sigma_e)$.
 
 ## Code
 
-
-
-We use 64 bit floats for extra precision.
-
-```{code-cell} ipython3
-jax.config.update("jax_enable_x64", True)
-```
-
 We store the parameters, grids and Monte Carlo draws in a `namedtuple`.
 
 ```{code-cell} ipython3
