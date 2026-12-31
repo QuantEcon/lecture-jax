@@ -352,10 +352,12 @@ Once we specify $P$ and all the parameters, we can
 
 We will use the [power iteration algorithm](https://en.wikipedia.org/wiki/Power_iteration) to check the spectral radius condition.
 
-The function below computes the spectral radius of `A`.
+The function below estimates the spectral radius of `A`.
+
+We use 100 iterations because a shorter run can put the estimate on the wrong side of one in the stochastic volatility example below.
 
 ```{code-cell} ipython3
-def power_iteration_sr(A, num_iterations=15, seed=1234):
+def power_iteration_sr(A, num_iterations=100, seed=1234):
     " Estimates the spectral radius of A via power iteration. "
 
     # Initialize
@@ -468,6 +470,13 @@ model = create_model(N=10)
 K1 = compute_K(model)
 K2 = compute_K_loop(model)
 np.allclose(K1, K2)
+```
+
+For this small matrix we can check the estimate against the largest absolute eigenvalue.
+
+```{code-cell} ipython3
+radius = np.max(np.abs(np.linalg.eigvals(K1)))
+np.testing.assert_allclose(power_iteration_sr(K1), radius, rtol=1e-3)
 ```
 
 Now we can compute the price-dividend ratio:
